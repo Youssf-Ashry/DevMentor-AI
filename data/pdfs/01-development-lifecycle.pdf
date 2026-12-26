@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2327 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Software Development Lifecycle) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (SDLC overview) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (The software development lifecycle \(SDLC\) is a way to organize work from identifying a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (problem to maintaining a deployed system. Typical activities include planning,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (requirements analysis, design, implementation, testing, deployment and maintenance.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (These activities may repeat rather than happen only once. Planning sets objectives,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (scope, risks and resources. Requirements describe what the system must achieve. Design) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (selects how the system will be organized. Implementation produces working code.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (Testing checks whether it behaves as expected. Deployment makes it available to users.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 538 Tm (Maintenance includes fixes, updates and improvements.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 498 Tm (Waterfall and Agile) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (Waterfall is a sequential lifecycle where phases are completed in a planned order,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (often with documentation and review gates between them. It may be useful when) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (requirements are stable and formal approvals are important, but late changes can be) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (costly. Agile is a family of iterative and incremental approaches that emphasize) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (working software, collaboration, frequent feedback and responding to change. Agile) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (teams deliver small increments, evaluate outcomes and adjust the next work. Agile does) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (not mean having no plan or documentation. Waterfall and Agile differ primarily in how) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 363 Tm (they organize feedback, change and delivery.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2180 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Software Development Lifecycle) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Scrum basics) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (Scrum is an iterative framework in which a team works toward a product goal through) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (timeboxed Sprints. The product backlog is an ordered list of work. A Sprint backlog) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (contains the selected work and the plan to deliver it. A Sprint Review examines the) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (outcome with stakeholders; a Sprint Retrospective improves how the team works. The) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (Product Owner is accountable for maximizing product value and backlog management. The) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (Scrum Master helps establish Scrum and removes barriers to effective work. Developers) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (create a usable increment. The Definition of Done describes the quality conditions an) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 538 Tm (increment must satisfy.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 498 Tm (Maintenance and technical debt) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (Corrective maintenance fixes defects. Adaptive maintenance responds to changes in the) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (environment. Perfective maintenance improves capabilities or usability, and preventive) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (maintenance reduces future problems. Technical debt describes additional future effort) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (caused by choosing a short-term solution. It is not simply any bug. A team can track) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (technical debt and address it through refactoring, tests and deliberate improvements.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (Refactoring changes internal code structure without intentionally changing externally) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (observable behavior.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000002781 00000 n 
+0000002917 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5149
+%%EOF

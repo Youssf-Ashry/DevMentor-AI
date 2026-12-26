@@ -1,0 +1,13 @@
+Requirements and Architecture
+
+Functional and non-functional requirements
+A functional requirement specifies a behavior or capability, such as allowing a registered user to reset a password. A non-functional requirement describes a quality attribute or constraint, such as response time, security, accessibility, reliability or scalability. Requirements should be clear, testable and agreed with stakeholders. For example, 'the search endpoint returns matching products' is functional, while '95 percent of search requests complete within 300 milliseconds under the agreed load' is a measurable performance requirement. Acceptance criteria explain the conditions under which a story or feature is considered acceptable.
+
+Architecture and separation of concerns
+Software architecture describes high-level components, their responsibilities and how they interact. Separation of concerns divides a system into parts with distinct responsibilities. A layered web application commonly separates the presentation layer, business logic and data access. The presentation layer handles user interaction; business logic implements rules; the data-access layer handles storage. High cohesion means related responsibilities belong together. Low coupling means components depend on each other as little as practical. Clear interfaces and dependency boundaries make modifications and tests easier.
+
+Client-server and REST APIs
+A client sends requests to a server, which performs processing and returns responses. A web frontend typically consumes a backend API over HTTP. REST is an architectural style built around resources and uniform interfaces. A resource is commonly addressed by a URL. GET retrieves a representation, POST submits data or requests processing, PUT commonly replaces a resource, PATCH partially modifies it and DELETE requests removal. HTTP status codes communicate outcomes: 200 means success, 201 creation, 400 malformed or invalid client request, 401 missing or invalid authentication, 403 forbidden, 404 not found and 500 server error. APIs should validate inputs, handle errors and document their contracts.
+
+Monolith and microservices
+A monolith packages application features into one deployable unit. It can be simpler to develop, test and operate for a small team. Microservices divide a system into independently deployable services with well-defined boundaries. They may allow independent scaling and deployment, but introduce network failures, distributed data, observability and coordination complexity. Microservices are not automatically better. A modular monolith can be a sensible starting point when the system is small or its boundaries are evolving.

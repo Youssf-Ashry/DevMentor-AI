@@ -1,0 +1,13 @@
+Software Development Lifecycle
+
+SDLC overview
+The software development lifecycle (SDLC) is a way to organize work from identifying a problem to maintaining a deployed system. Typical activities include planning, requirements analysis, design, implementation, testing, deployment and maintenance. These activities may repeat rather than happen only once. Planning sets objectives, scope, risks and resources. Requirements describe what the system must achieve. Design selects how the system will be organized. Implementation produces working code. Testing checks whether it behaves as expected. Deployment makes it available to users. Maintenance includes fixes, updates and improvements.
+
+Waterfall and Agile
+Waterfall is a sequential lifecycle where phases are completed in a planned order, often with documentation and review gates between them. It may be useful when requirements are stable and formal approvals are important, but late changes can be costly. Agile is a family of iterative and incremental approaches that emphasize working software, collaboration, frequent feedback and responding to change. Agile teams deliver small increments, evaluate outcomes and adjust the next work. Agile does not mean having no plan or documentation. Waterfall and Agile differ primarily in how they organize feedback, change and delivery.
+
+Scrum basics
+Scrum is an iterative framework in which a team works toward a product goal through timeboxed Sprints. The product backlog is an ordered list of work. A Sprint backlog contains the selected work and the plan to deliver it. A Sprint Review examines the outcome with stakeholders; a Sprint Retrospective improves how the team works. The Product Owner is accountable for maximizing product value and backlog management. The Scrum Master helps establish Scrum and removes barriers to effective work. Developers create a usable increment. The Definition of Done describes the quality conditions an increment must satisfy.
+
+Maintenance and technical debt
+Corrective maintenance fixes defects. Adaptive maintenance responds to changes in the environment. Perfective maintenance improves capabilities or usability, and preventive maintenance reduces future problems. Technical debt describes additional future effort caused by choosing a short-term solution. It is not simply any bug. A team can track technical debt and address it through refactoring, tests and deliberate improvements. Refactoring changes internal code structure without intentionally changing externally observable behavior.

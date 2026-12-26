@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2155 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Testing and Software Quality) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Testing levels) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (A unit test checks a small isolated unit of behavior, such as a function or class. An) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (integration test checks whether multiple components work correctly together, such as) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (an API endpoint and its database. A system test checks the integrated application) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (against its requirements. Acceptance testing checks whether the delivered product) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (satisfies agreed user or business needs. These testing levels complement one another:) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (unit tests help detect localized defects, while integration tests catch interaction) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (problems. End-to-end tests simulate a complete user workflow and are often more costly) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 538 Tm (to run and maintain.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 498 Tm (Verification and validation) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (Verification checks whether the work product meets its specified requirements, often) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (summarized as building the product right. Validation checks whether the resulting) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (product meets actual user needs, often summarized as building the right product.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (Reviews, static analysis and automated tests can contribute to verification; feedback) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (and acceptance testing can contribute to validation. Testing cannot prove that a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (nontrivial program contains no defects. It provides evidence about behavior under the) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (conditions tested.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2107 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Testing and Software Quality) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Regression, test cases and boundaries) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (Regression testing checks that changes have not broken behavior that previously) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (worked. A test case specifies inputs, conditions, expected results and sometimes setup) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (or cleanup. Boundary value analysis tests edge values of an input range, such as just) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (below, at and just above a limit. Equivalence partitioning groups inputs expected to) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (behave similarly and tests representative values. Tests should check ordinary) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (behavior, edge cases and failure paths. A good bug report includes reproduction steps,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (expected and actual behavior and relevant environment details.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 514 Tm (Quality practices) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 491 Tm (Code reviews help developers identify defects, discuss design and share knowledge. A) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (linter flags coding style or certain suspicious patterns. Static analysis examines) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (code without running it. Continuous integration frequently merges changes and) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (automatically builds and tests the shared codebase. Quality attributes include) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (maintainability, reliability, security, usability and performance. Test coverage) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (reports which parts of code were exercised; high coverage alone does not prove that) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (tests are meaningful or that requirements are satisfied.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000002609 00000 n 
+0000002745 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4904
+%%EOF

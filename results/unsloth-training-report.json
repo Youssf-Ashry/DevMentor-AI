@@ -1,0 +1,545 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset": {
+    "training_examples": 96,
+    "validation_examples": 20,
+    "training_concept_groups": 40,
+    "validation_concept_groups": 8,
+    "seed": 3407,
+    "source_chunks_sha256": "7710c497e92abef0afc92028530efc98636255483b3e2d2df92d97eb792d8716",
+    "notes": "Original DevMentor educational source passages, authored Q&A and shuffled distractor references. Validation groups held out, same knowledge corpus."
+  },
+  "training_metrics": {
+    "train_runtime": 48.4525,
+    "train_samples_per_second": 5.944,
+    "train_steps_per_second": 1.486,
+    "total_flos": 349980101556480.0,
+    "train_loss": 0.2831293284479115,
+    "epoch": 3.0
+  },
+  "before": {
+    "examples": 20,
+    "valid_json": 4,
+    "source_ids_match": 0,
+    "rows": [
+      {
+        "question": "Which animal is the fastest?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{\"topic\": \"Animal\", \"answer\": \"The fastest animal is the cheetah.\", \"source_ids\": [04-version-control-delivery.pdf, 01-development-lifecycle.pdf, 03-testing-quality.pdf]}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "When is an increment considered done?",
+        "expected": {
+          "topic": "Scrum",
+          "answer": "The Definition of Done describes the quality conditions an increment must satisfy.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "[Done]",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "What does the Definition of Done describe?",
+        "expected": {
+          "topic": "Scrum",
+          "answer": "The Definition of Done describes the quality conditions an increment must satisfy.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\n  \"topic\": \"Definition of Done\",\n  \"answer\": \"The Definition of Done describes the quality conditions an increment must satisfy.\",\n  \"source_ids\": []\n}",
+        "valid_json": true,
+        "source_ids_match": false
+      },
+      {
+        "question": "Explain the deployment phase in one sentence.",
+        "expected": {
+          "topic": "Deployment",
+          "answer": "Deployment makes the software available to users.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\n  \"topic\": \"Deployment Phase\",\n  \"answer\": \"Deploying a new version of an existing software project involves creating a production-ready environment.\",\n  \"source_ids\": []\n}",
+        "valid_json": true,
+        "source_ids_match": false
+      },
+      {
+        "question": "How can build reliability be improved?",
+        "expected": {
+          "topic": "Configuration",
+          "answer": "Repeatable build steps and separating configuration from source code improve reliability.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "answer ['Refactor code', 'Use automated testing', 'Optimize code for performance']",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "What is the exchange rate today?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "Who painted the Mona Lisa?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "How should an API handle its contract?",
+        "expected": {
+          "topic": "API design",
+          "answer": "APIs should validate inputs, handle errors and document their contracts.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\n  \"topic\": \"API Contract Handling\",\n  \"answer\": \"An API should validate inputs, handle errors, and document their contracts.\",\n  \"source_ids\": [02-requirements-architecture.pdf]\n}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "Why separate configuration from source code?",
+        "expected": {
+          "topic": "Configuration",
+          "answer": "Repeatable build steps and separating configuration from source code improve reliability.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "[3] 04-version-control-delivery.pdf, page 2\nDevmentor AI / Software Engineering Notes | Version Control and Delivery Continuous Integration (CI) is a process of integrating changes frequently and automatically checking them with builds and tests. Continuous delivery ensures that software is in a deployable state, with production release typically requiring a decision or approval. Continuous deployment automates the release of every qualifying change to production. A pipeline can install dependencies, lint source code, run tests, create artifacts and deploy. Keeping build steps repeatable and separating configuration from source code improves reliability.",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "What does a test case specify?",
+        "expected": {
+          "topic": "Test cases",
+          "answer": "A test case specifies inputs, conditions, expected results and sometimes setup or cleanup.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\n  \"topic\": \"Testing and Software Quality\",\n  \"answer\": \"Inputs, conditions, expected results, and possibly some setup or cleanup.\",\n  \"source_ids\": [1]\n}",
+        "valid_json": true,
+        "source_ids_match": false
+      },
+      {
+        "question": "What does deployment achieve?",
+        "expected": {
+          "topic": "Deployment",
+          "answer": "Deployment makes the software available to users.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "answer ['deploying'] source_ids [1]",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "What does acceptance testing evaluate?",
+        "expected": {
+          "topic": "Acceptance testing",
+          "answer": "Acceptance testing checks whether the delivered product satisfies agreed user or business needs.",
+          "source_ids": [
+            4
+          ]
+        },
+        "raw": "answer \"checking whether the delivered product satisfies agreed user or business needs\"",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "Are Git and GitHub the same thing?",
+        "expected": {
+          "topic": "Git",
+          "answer": "Git is a distributed version control system. GitHub hosts Git repositories and adds collaboration tools.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\n  \"topic\": \"DevMentor AI/Software Engineering NOTES\",\n  \"answer\": \"No\",\n  \"source_ids\": []\n}",
+        "valid_json": true,
+        "source_ids_match": false
+      },
+      {
+        "question": "What is a testable search performance constraint?",
+        "expected": {
+          "topic": "Requirements",
+          "answer": "An example is that 95 percent of search requests complete within 300 milliseconds under the agreed load.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\n  \"topic\": \"Testability\",\n  \"answer\": \"A testable search performance constraint is a requirement that can be tested through various methods, including unit tests, integration tests, and end-to-end tests.\",\n  \"source_ids\": [02-requirements-architecture.pdf]\n}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "Describe the contents of a test case.",
+        "expected": {
+          "topic": "Test cases",
+          "answer": "A test case specifies inputs, conditions, expected results and sometimes setup or cleanup.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "```json\n{\n    \"topic\": \"Test Cases\",\n    \"answer\": [\n        {\n            \"test_case_id\": 1,\n            \"test_case_title\": \"Inputs\",\n            \"description\": \"Tests that specify what data or inputs are used in the test.\"\n        },\n        {\n            \"test_case_id\": 2,\n            \"test_case_title\": \"Conditions\",\n            \"description\": \"Tests that specify what actions or states are taken based on the inputs.\"\n        },\n        {\n            \"test_case_id\": 3,\n            \"test_case_title\": \"Expected Results\",\n            \"description\": \"Tests that verify if the output matches the expected outcome.\"\n        },\n        {\n            \"test_case_id\": 4,\n            \"test_case_title\": \"Setup/Cleanup\",",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "What practices help make an API reliable to use?",
+        "expected": {
+          "topic": "API design",
+          "answer": "APIs should validate inputs, handle errors and document their contracts.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "[{\"topic\": \"API reliability\", \"answer\": \"Validation checks for input data, handling errors, logging, monitoring, and testing.\", \"source_ids\": [02-requirements-architecture.pdf, 04-version-control-delivery.pdf, 03-testing-quality.pdf]}]",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "Distinguish Git from GitHub.",
+        "expected": {
+          "topic": "Git",
+          "answer": "Git is a distributed version control system. GitHub hosts Git repositories and adds collaboration tools.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\n  \"topic\": \"Git vs GitHub\",\n  \"answer\": \"GitHub is a platform for hosting Git repositories and adding collaboration tools while maintaining a focus on code quality and security.\",\n  \"source_ids\": [04-version-control-delivery.pdf]\n}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "Give a measurable performance requirement from the notes.",
+        "expected": {
+          "topic": "Requirements",
+          "answer": "An example is that 95 percent of search requests complete within 300 milliseconds under the agreed load.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\n  \"topic\": \"Measurable Performance Requirement\",\n  \"answer\": \"response time\",\n  \"source_ids\": [02-requirements-architecture.pdf, 03-testing-quality.pdf]\n}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "What is the boiling point of water?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{}",
+        "valid_json": false,
+        "source_ids_match": false
+      },
+      {
+        "question": "How do acceptance tests relate to user needs?",
+        "expected": {
+          "topic": "Acceptance testing",
+          "answer": "Acceptance testing checks whether the delivered product satisfies agreed user or business needs.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "answer ['Acceptance tests check whether the delivered product satisfies agreed user or business needs.', 'These tests involve delivering a minimum viable product (MVP) to users and checking if it meets their expectations.']",
+        "valid_json": false,
+        "source_ids_match": false
+      }
+    ]
+  },
+  "after": {
+    "examples": 20,
+    "valid_json": 20,
+    "source_ids_match": 17,
+    "rows": [
+      {
+        "question": "Which animal is the fastest?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{\"topic\":\"Out of scope\",\"answer\":\"I don't have enough information in my software engineering sources to answer that.\",\"source_ids\":[]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "When is an increment considered done?",
+        "expected": {
+          "topic": "Scrum",
+          "answer": "The Definition of Done describes the quality conditions an increment must satisfy.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"Scrum\",\"answer\":\"An Increment is defined as the usable version of a product.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What does the Definition of Done describe?",
+        "expected": {
+          "topic": "Scrum",
+          "answer": "The Definition of Done describes the quality conditions an increment must satisfy.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\"topic\":\"Scrum\",\"answer\":\"The Definition of Done describes the quality conditions an increment must satisfy.\",\"source_ids\":[3]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "Explain the deployment phase in one sentence.",
+        "expected": {
+          "topic": "Deployment",
+          "answer": "Deployment makes the software available to users.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"Deployment\",\"answer\":\"Deployment makes it available to users.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "How can build reliability be improved?",
+        "expected": {
+          "topic": "Configuration",
+          "answer": "Repeatable build steps and separating configuration from source code improve reliability.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "{\"topic\":\"Continuous integration\",\"answer\":\"A pipeline can install dependencies, lint source code, run tests, create artifacts and deploy.\",\"source_ids\":[2]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What is the exchange rate today?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{\"topic\":\"Out of scope\",\"answer\":\"I don't have enough information in my software engineering sources to answer that.\",\"source_ids\":[]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "Who painted the Mona Lisa?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{\"topic\":\"Out of scope\",\"answer\":\"I don't have enough information in my software engineering sources to answer that.\",\"source_ids\":[]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "How should an API handle its contract?",
+        "expected": {
+          "topic": "API design",
+          "answer": "APIs should validate inputs, handle errors and document their contracts.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"HTTP\",\"answer\":\"An API should validate inputs, handle errors, and document their contracts.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "Why separate configuration from source code?",
+        "expected": {
+          "topic": "Configuration",
+          "answer": "Repeatable build steps and separating configuration from source code improve reliability.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\"topic\":\"Configuration management\",\"answer\":\"Environment variables can configure application settings without hardcoding them.\",\"source_ids\":[3]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What does a test case specify?",
+        "expected": {
+          "topic": "Test cases",
+          "answer": "A test case specifies inputs, conditions, expected results and sometimes setup or cleanup.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\"topic\":\"Testing\",\"answer\":\"A test case specifies inputs, conditions, expected results and sometimes setup or cleanup.\",\"source_ids\":[2]}",
+        "valid_json": true,
+        "source_ids_match": false
+      },
+      {
+        "question": "What does deployment achieve?",
+        "expected": {
+          "topic": "Deployment",
+          "answer": "Deployment makes the software available to users.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "{\"topic\":\"Deployment\",\"answer\":\"Deployment makes it available to users.\",\"source_ids\":[2]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What does acceptance testing evaluate?",
+        "expected": {
+          "topic": "Acceptance testing",
+          "answer": "Acceptance testing checks whether the delivered product satisfies agreed user or business needs.",
+          "source_ids": [
+            4
+          ]
+        },
+        "raw": "{\"topic\":\"Acceptance testing\",\"answer\":\"Acceptance testing checks whether the delivered product satisfies agreed-user or business needs.\",\"source_ids\":[3]}",
+        "valid_json": true,
+        "source_ids_match": false
+      },
+      {
+        "question": "Are Git and GitHub the same thing?",
+        "expected": {
+          "topic": "Git",
+          "answer": "Git is a distributed version control system. GitHub hosts Git repositories and adds collaboration tools.",
+          "source_ids": [
+            3
+          ]
+        },
+        "raw": "{\"topic\":\"Git\",\"answer\":\"No. Git is a distributed version control system.\",\"source_ids\":[3]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What is a testable search performance constraint?",
+        "expected": {
+          "topic": "Requirements",
+          "answer": "An example is that 95 percent of search requests complete within 300 milliseconds under the agreed load.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"Requirements\",\"answer\":\"Acceptance criteria explain the conditions under which a story or feature is considered acceptable.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "Describe the contents of a test case.",
+        "expected": {
+          "topic": "Test cases",
+          "answer": "A test case specifies inputs, conditions, expected results and sometimes setup or cleanup.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "{\"topic\":\"Test\",\"answer\":\"A test case specifies inputs, conditions, expected results and sometimes setup or cleanup.\",\"source_ids\":[2]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What practices help make an API reliable to use?",
+        "expected": {
+          "topic": "API design",
+          "answer": "APIs should validate inputs, handle errors and document their contracts.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"API\",\"answer\":\"HTTP status codes communicate outcomes: 200 means success, 201 means creation, 400 means malformed or invalid client request, 401 means missing or invalid authentication, 403 means forbidden, 404 means not found and 500 means server error.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "Distinguish Git from GitHub.",
+        "expected": {
+          "topic": "Git",
+          "answer": "Git is a distributed version control system. GitHub hosts Git repositories and adds collaboration tools.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"Git\",\"answer\":\"Git is a distributed version control system.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "Give a measurable performance requirement from the notes.",
+        "expected": {
+          "topic": "Requirements",
+          "answer": "An example is that 95 percent of search requests complete within 300 milliseconds under the agreed load.",
+          "source_ids": [
+            1
+          ]
+        },
+        "raw": "{\"topic\":\"Requirements\",\"answer\":\"A performance requirement is 'response time, security, accessibility, reliability, scalability.'\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "What is the boiling point of water?",
+        "expected": {
+          "topic": "Out of scope",
+          "answer": "I don't have enough information in my software engineering sources to answer that.",
+          "source_ids": []
+        },
+        "raw": "{\"topic\":\"Out of scope\",\"answer\":\"I don't have enough information in my software engineering sources to answer that.\",\"source_ids\":[]}",
+        "valid_json": true,
+        "source_ids_match": true
+      },
+      {
+        "question": "How do acceptance tests relate to user needs?",
+        "expected": {
+          "topic": "Acceptance testing",
+          "answer": "Acceptance testing checks whether the delivered product satisfies agreed user or business needs.",
+          "source_ids": [
+            2
+          ]
+        },
+        "raw": "{\"topic\":\"Agile\",\"answer\":\"Agile teams deliver small increments, evaluate the outcomes and adjust subsequent work based on feedback.\",\"source_ids\":[1]}",
+        "valid_json": true,
+        "source_ids_match": false
+      }
+    ]
+  },
+  "packages": {
+    "unsloth": "2026.12.16",
+    "transformers": "5.18.0",
+    "trl": "1.20.0",
+    "peft": "0.22.0",
+    "torch": "2.14.1+cu130"
+  }
+}

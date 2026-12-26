@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2242 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Version Control and Delivery) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Git fundamentals) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (Git is a distributed version control system. A repository records project history. The) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (working tree contains checked-out files. The staging area selects changes for the next) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (commit. A commit records a snapshot with metadata and a message. A branch is a movable) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (reference to a commit, allowing work on a feature separately from another line of) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (development. Git status shows current changes, git add stages them, git commit records) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (staged content, git log shows history and git diff shows differences. GitHub hosts Git) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (repositories and adds collaboration tools; Git and GitHub are not the same thing.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 514 Tm (Branches, merge and collaboration) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 491 Tm (Git merge combines histories. A merge conflict occurs when Git cannot automatically) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (reconcile competing changes, often because both branches changed the same lines.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (Resolve conflicts by reviewing both versions, editing the files to the intended) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (result, testing, staging the resolved files and completing the merge. A pull request) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (proposes changes for review before merging into a target branch. Git fetch downloads) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (remote updates without merging them into the current branch. Git pull fetches and) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (integrates updates, depending on configuration. Git push sends local references and) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (objects to a remote repository.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2170 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Version Control and Delivery) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Continuous integration and delivery) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (Continuous integration \(CI\) means integrating changes frequently and automatically) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (checking them with builds and tests. Continuous delivery keeps software in a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (deployable state, with production release commonly requiring a decision or approval.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (Continuous deployment automatically releases every qualifying change to production. A) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (pipeline can install dependencies, lint source code, run tests, create artifacts and) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (deploy. Keeping build steps repeatable and separating configuration from source code) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (improves reliability.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 514 Tm (Deployment and configuration) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 491 Tm (Environment variables can configure application settings without hardcoding them.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (Secrets such as API keys should not be committed to Git. A dependency lock or pinned) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (dependency list improves reproducibility. Containers package applications with their) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (runtime and dependencies, providing consistent environments, but they are not the same) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (as a virtual machine. Monitoring observes system health, logs describe events and) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (metrics measure behavior. A rollback restores a previous known-good release when a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (deployment causes issues. Backups and recovery procedures should be tested, not only) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (documented.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000002696 00000 n 
+0000002832 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5054
+%%EOF

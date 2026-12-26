@@ -1,0 +1,13 @@
+Testing and Software Quality
+
+Testing levels
+A unit test checks a small isolated unit of behavior, such as a function or class. An integration test checks whether multiple components work correctly together, such as an API endpoint and its database. A system test checks the integrated application against its requirements. Acceptance testing checks whether the delivered product satisfies agreed user or business needs. These testing levels complement one another: unit tests help detect localized defects, while integration tests catch interaction problems. End-to-end tests simulate a complete user workflow and are often more costly to run and maintain.
+
+Verification and validation
+Verification checks whether the work product meets its specified requirements, often summarized as building the product right. Validation checks whether the resulting product meets actual user needs, often summarized as building the right product. Reviews, static analysis and automated tests can contribute to verification; feedback and acceptance testing can contribute to validation. Testing cannot prove that a nontrivial program contains no defects. It provides evidence about behavior under the conditions tested.
+
+Regression, test cases and boundaries
+Regression testing checks that changes have not broken behavior that previously worked. A test case specifies inputs, conditions, expected results and sometimes setup or cleanup. Boundary value analysis tests edge values of an input range, such as just below, at and just above a limit. Equivalence partitioning groups inputs expected to behave similarly and tests representative values. Tests should check ordinary behavior, edge cases and failure paths. A good bug report includes reproduction steps, expected and actual behavior and relevant environment details.
+
+Quality practices
+Code reviews help developers identify defects, discuss design and share knowledge. A linter flags coding style or certain suspicious patterns. Static analysis examines code without running it. Continuous integration frequently merges changes and automatically builds and tests the shared codebase. Quality attributes include maintainability, reliability, security, usability and performance. Test coverage reports which parts of code were exercised; high coverage alone does not prove that tests are meaningful or that requirements are satisfied.

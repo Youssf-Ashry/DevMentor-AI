@@ -1,0 +1,93 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2373 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Requirements and Architecture) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Functional and non-functional requirements) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (A functional requirement specifies a behavior or capability, such as allowing a) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (registered user to reset a password. A non-functional requirement describes a quality) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (attribute or constraint, such as response time, security, accessibility, reliability) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (or scalability. Requirements should be clear, testable and agreed with stakeholders.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (For example, 'the search endpoint returns matching products' is functional, while '95) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (percent of search requests complete within 300 milliseconds under the agreed load' is) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (a measurable performance requirement. Acceptance criteria explain the conditions under) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 538 Tm (which a story or feature is considered acceptable.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 498 Tm (Architecture and separation of concerns) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (Software architecture describes high-level components, their responsibilities and how) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (they interact. Separation of concerns divides a system into parts with distinct) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (responsibilities. A layered web application commonly separates the presentation layer,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (business logic and data access. The presentation layer handles user interaction;) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (business logic implements rules; the data-access layer handles storage. High cohesion) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (means related responsibilities belong together. Low coupling means components depend) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (on each other as little as practical. Clear interfaces and dependency boundaries make) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 363 Tm (modifications and tests easier.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2312 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Requirements and Architecture) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Client-server and REST APIs) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (A client sends requests to a server, which performs processing and returns responses.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (A web frontend typically consumes a backend API over HTTP. REST is an architectural) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (style built around resources and uniform interfaces. A resource is commonly addressed) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (by a URL. GET retrieves a representation, POST submits data or requests processing,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (PUT commonly replaces a resource, PATCH partially modifies it and DELETE requests) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 570 Tm (removal. HTTP status codes communicate outcomes: 200 means success, 201 creation, 400) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 554 Tm (malformed or invalid client request, 401 missing or invalid authentication, 403) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 538 Tm (forbidden, 404 not found and 500 server error. APIs should validate inputs, handle) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 522 Tm (errors and document their contracts.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 482 Tm (Monolith and microservices) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 459 Tm (A monolith packages application features into one deployable unit. It can be simpler) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 443 Tm (to develop, test and operate for a small team. Microservices divide a system into) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 427 Tm (independently deployable services with well-defined boundaries. They may allow) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 411 Tm (independent scaling and deployment, but introduce network failures, distributed data,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 395 Tm (observability and coordination complexity. Microservices are not automatically better.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 379 Tm (A modular monolith can be a sensible starting point when the system is small or its) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 363 Tm (boundaries are evolving.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000002827 00000 n 
+0000002963 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5327
+%%EOF

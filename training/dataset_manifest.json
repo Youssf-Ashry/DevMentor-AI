@@ -1,0 +1,9 @@
+{
+  "training_examples": 96,
+  "validation_examples": 20,
+  "training_concept_groups": 40,
+  "validation_concept_groups": 8,
+  "seed": 3407,
+  "source_chunks_sha256": "7710c497e92abef0afc92028530efc98636255483b3e2d2df92d97eb792d8716",
+  "notes": "Original DevMentor educational source passages, authored Q&A and shuffled distractor references. Validation groups held out, same knowledge corpus."
+}

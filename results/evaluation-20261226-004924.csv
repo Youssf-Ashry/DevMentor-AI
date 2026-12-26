@@ -1,0 +1,21 @@
+﻿question,expected_source,retrieved_expected,cited_expected,refused,answer,cited_sources,human_faithfulness
+What is the SDLC?,01-development-lifecycle.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+How do Waterfall and Agile differ?,01-development-lifecycle.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+What is a Sprint Retrospective?,01-development-lifecycle.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+What is the difference between functional and non-functional requirements?,02-requirements-architecture.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+What is low coupling?,02-requirements-architecture.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+How do a monolith and microservices differ?,02-requirements-architecture.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+How do unit and integration tests differ?,03-testing-quality.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+What is regression testing?,03-testing-quality.pdf,True,True,False,"Regression testing checks for changes that have not broken existing functionality but may cause new issues. It involves identifying inputs, conditions, expected results, and possibly boundary values within an input range. The goal is to ensure that any changes introduced by the change do not introduce new bugs or break existing behaviors.
+
+Source: [3] 03-testing-quality.pdf, page 2",03-testing-quality.pdf,pending
+What is a merge conflict?,04-version-control-delivery.pdf,True,False,True,I don't have enough information in my software engineering sources to answer that.,,pending
+How do continuous delivery and continuous deployment differ?,04-version-control-delivery.pdf,True,True,False,"Continuous Delivery vs Continuous Deployment:
+
+Continuous Delivery (CD): Integrates frequent changes and automated checks during builds and tests. Keeps software in a deployable state through production releases. Automates decisions or approvals based on build results.
+
+Continuous Deployment (CD): Automatically releases every qualifying change to production. Pipelines install dependencies, lint source code, run tests, create artifacts, and deploy. Maintains build steps repeatable and separates configuration from source code.
+
+Source: [1], [2], [3]",02-requirements-architecture.pdf;04-version-control-delivery.pdf,pending
+What is the capital of France?,,n/a,n/a,True,I don't have enough information in my software engineering sources to answer that.,,pending
+Who won the World Cup in 2018?,,n/a,n/a,True,I don't have enough information in my software engineering sources to answer that.,,pending

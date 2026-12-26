@@ -1,0 +1,13 @@
+Version Control and Delivery
+
+Git fundamentals
+Git is a distributed version control system. A repository records project history. The working tree contains checked-out files. The staging area selects changes for the next commit. A commit records a snapshot with metadata and a message. A branch is a movable reference to a commit, allowing work on a feature separately from another line of development. Git status shows current changes, git add stages them, git commit records staged content, git log shows history and git diff shows differences. GitHub hosts Git repositories and adds collaboration tools; Git and GitHub are not the same thing.
+
+Branches, merge and collaboration
+Git merge combines histories. A merge conflict occurs when Git cannot automatically reconcile competing changes, often because both branches changed the same lines. Resolve conflicts by reviewing both versions, editing the files to the intended result, testing, staging the resolved files and completing the merge. A pull request proposes changes for review before merging into a target branch. Git fetch downloads remote updates without merging them into the current branch. Git pull fetches and integrates updates, depending on configuration. Git push sends local references and objects to a remote repository.
+
+Continuous integration and delivery
+Continuous integration (CI) means integrating changes frequently and automatically checking them with builds and tests. Continuous delivery keeps software in a deployable state, with production release commonly requiring a decision or approval. Continuous deployment automatically releases every qualifying change to production. A pipeline can install dependencies, lint source code, run tests, create artifacts and deploy. Keeping build steps repeatable and separating configuration from source code improves reliability.
+
+Deployment and configuration
+Environment variables can configure application settings without hardcoding them. Secrets such as API keys should not be committed to Git. A dependency lock or pinned dependency list improves reproducibility. Containers package applications with their runtime and dependencies, providing consistent environments, but they are not the same as a virtual machine. Monitoring observes system health, logs describe events and metrics measure behavior. A rollback restores a previous known-good release when a deployment causes issues. Backups and recovery procedures should be tested, not only documented.
