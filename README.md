@@ -82,7 +82,7 @@ Select **Fine-tuned Model + RAG** or **Base Model + RAG** in the sidebar, ask an
 * Ask `If Lantern runs for 25 minutes with an error rate of exactly 2%, should CedarGate proceed to the next rollout stage? Explain why.` Expected: no, the error rate must be strictly below 2%; remain at 5%.
 * Ask an unrelated question to demonstrate scope limits. Model outputs should be checked against the source, not assumed correct.
 
-[Presentation guide (Egyptian Arabic)](docs/PRESENTATION_GUIDE.md) · [CedarGate reference](data/pdfs/05-feature-flags-cedargate.pdf) · [Live model-switch verification](cloud/results/mistral_live_verification.json)
+· [CedarGate reference](data/pdfs/05-feature-flags-cedargate.pdf) · [Live model-switch verification](cloud/results/mistral_live_verification.json)
 
 ---
 
