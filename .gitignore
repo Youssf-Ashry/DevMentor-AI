@@ -21,3 +21,11 @@ training_runs/
 logs/
 
 output/
+
+# Cloud training artifacts and credentials
+cloud/mistral_devmentor_adapter.zip
+cloud/mistral_devmentor_adapter/
+cloud/mistral_training_runs/
+cloud/.env
+cloud/.cache/
+cloud/dataset_manifest.json

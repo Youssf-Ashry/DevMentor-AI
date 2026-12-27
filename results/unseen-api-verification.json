@@ -1,0 +1,84 @@
+[
+  {
+    "mode": "finetuned",
+    "seconds": 88.6339293,
+    "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+    "result": {
+      "answer": "The initial limit is 5 percent. [1]",
+      "sources": [
+        {
+          "id": 1,
+          "source": "05-feature-flags-cedargate.pdf",
+          "page": 1,
+          "text": "DEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+          "score": 0.6668
+        }
+      ],
+      "has_citations": true,
+      "topic": "Feature flags",
+      "model_mode": "finetuned"
+    }
+  },
+  {
+    "mode": "base",
+    "seconds": 6.1813525,
+    "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+    "result": {
+      "answer": "I don't have enough information in my software engineering sources to answer that.",
+      "sources": [],
+      "has_citations": false,
+      "topic": "Out of scope",
+      "model_mode": "base"
+    }
+  },
+  {
+    "mode": "finetuned",
+    "seconds": 5.018525,
+    "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+    "result": {
+      "answer": "The initial limit is 5 percent. [1]",
+      "sources": [
+        {
+          "id": 1,
+          "source": "05-feature-flags-cedargate.pdf",
+          "page": 1,
+          "text": "DEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+          "score": 0.6668
+        }
+      ],
+      "has_citations": true,
+      "topic": "Feature flags",
+      "model_mode": "finetuned"
+    }
+  },
+  {
+    "mode": "finetuned",
+    "result": {
+      "answer": "Regression testing checks that changes have not broken behavior that previously worked. [3]",
+      "sources": [
+        {
+          "id": 3,
+          "source": "03-testing-quality.pdf",
+          "page": 2,
+          "text": "DEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nTesting and Software Quality\nRegression, test cases and boundaries\nRegression testing checks that changes have not broken behavior that previously\nworked. A test case specifies inputs, conditions, expected results and sometimes setup\nor cleanup. Boundary value analysis tests edge values of an input range, such as just\nbelow, at and just above a limit. Equivalence partitioning groups inputs expected to\nbehave similarly and tests representative values. Tests should check ordinary\nbehavior, edge cases and failure paths. A good bug report includes reproduction steps,\nexpected and actual behavior and relevant environment details.\nQuality practices\nCode reviews help developers identify defects, discuss design and share knowledge. A\nlinter flags coding style or certain suspicious patterns. Static analysis examines",
+          "score": 0.3968
+        }
+      ],
+      "has_citations": true,
+      "topic": "Testing",
+      "model_mode": "finetuned"
+    },
+    "question": "What is regression testing?"
+  },
+  {
+    "mode": "finetuned",
+    "result": {
+      "answer": "I don't have enough information in my software engineering sources to answer that.",
+      "sources": [],
+      "has_citations": false,
+      "topic": "Out of scope",
+      "model_mode": "finetuned"
+    },
+    "question": "What is the capital of France?"
+  }
+]

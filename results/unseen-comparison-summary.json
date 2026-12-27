@@ -1,0 +1,40 @@
+{
+  "base": {
+    "retrieved": 10,
+    "strict_json": 2,
+    "schema_parsed": 3,
+    "cited": 2,
+    "all_citations_expected": 2,
+    "raw_correct": 4,
+    "raw_partial": 1,
+    "displayed_correct": 1,
+    "displayed_partial": 0,
+    "refused": 8,
+    "raw_grounded": 6,
+    "raw_hallucination": 4,
+    "displayed_grounded": 1,
+    "displayed_hallucination": 1,
+    "mean_s": 8.0831365799997,
+    "median_s": 7.974283449999348,
+    "warm_retrieval_plus_generation_mean_s": 8.28257765555625
+  },
+  "finetuned": {
+    "retrieved": 10,
+    "strict_json": 10,
+    "schema_parsed": 10,
+    "cited": 10,
+    "all_citations_expected": 10,
+    "raw_correct": 6,
+    "raw_partial": 2,
+    "displayed_correct": 6,
+    "displayed_partial": 2,
+    "refused": 0,
+    "raw_grounded": 10,
+    "raw_hallucination": 0,
+    "displayed_grounded": 10,
+    "displayed_hallucination": 0,
+    "mean_s": 6.601553599999898,
+    "median_s": 6.413047649999498,
+    "warm_retrieval_plus_generation_mean_s": 6.684385466667461
+  }
+}

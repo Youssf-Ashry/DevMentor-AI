@@ -1,0 +1,11 @@
+{
+  "source": "nvidia/TechQA-RAG-Eval",
+  "source_license": "Apache-2.0",
+  "seed": 3407,
+  "technical_train": 160,
+  "technical_validation": 32,
+  "synthetic_train": 48,
+  "synthetic_validation": 12,
+  "actual_train": 208,
+  "actual_validation": 44
+}

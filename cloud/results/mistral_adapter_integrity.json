@@ -1,0 +1,7 @@
+{
+  "sha256": "aa6f1da4b303037244021434317527b66f97d9c06c217c1f1d93623862e15157",
+  "zip_crc_ok": true,
+  "size_bytes": 155761030,
+  "base_model": "unsloth/mistral-7b-instruct-v0.2-bnb-4bit",
+  "lora_rank": 16
+}

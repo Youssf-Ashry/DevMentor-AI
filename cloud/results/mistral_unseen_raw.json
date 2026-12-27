@@ -1,0 +1,466 @@
+{
+  "model": "unsloth/mistral-7b-instruct-v0.2-bnb-4bit",
+  "settings": {
+    "max_new_tokens": 192,
+    "do_sample": false
+  },
+  "switch_check": {
+    "base_first": {
+      "raw": "{\"topic\":\"Diagnostic flag\", \"answer\":\"The diagnostic flag records execution durations.\", \"source_ids\":[1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Diagnostic flag",
+        "answer": "The diagnostic flag records execution durations.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 3.1804921539999214
+    },
+    "finetuned": {
+      "raw": "{\"topic\": \"Technical support\", \"answer\": \"The diagnostic flag records execution durations.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Technical support",
+        "answer": "The diagnostic flag records execution durations.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 1.5010614410000471
+    },
+    "base_again": {
+      "raw": "{\"topic\":\"Diagnostic flag\", \"answer\":\"The diagnostic flag records execution durations.\", \"source_ids\":[1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Diagnostic flag",
+        "answer": "The diagnostic flag records execution durations.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 1.2440376299999798
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "type": "direct",
+      "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+      "expected": "5 percent of eligible users.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\", \"answer\":\"5 percent\", \"source_ids\":[1]}.",
+      "valid_json": false,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "5 percent",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 1.7958798730001035
+    },
+    {
+      "id": 1,
+      "type": "direct",
+      "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+      "expected": "5 percent of eligible users.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"The Lantern feature flag starts with 5 percent of eligible users.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "The Lantern feature flag starts with 5 percent of eligible users.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 2.09926018200008
+    },
+    {
+      "id": 2,
+      "type": "direct",
+      "question": "What is the name of CedarGate's emergency kill switch, and where does it send traffic?",
+      "expected": "Ember; it sends traffic to the Classic booking panel.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"Ember disables Lantern immediately and sends traffic to the Classic booking panel.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "Ember disables Lantern immediately and sends traffic to the Classic booking panel.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 1.7896076929999936
+    },
+    {
+      "id": 2,
+      "type": "direct",
+      "question": "What is the name of CedarGate's emergency kill switch, and where does it send traffic?",
+      "expected": "Ember; it sends traffic to the Classic booking panel.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\",\"answer\":\"Ember, Classic booking panel\",\"source_ids\":[1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "Ember, Classic booking panel",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 1.5909605869999268
+    },
+    {
+      "id": 3,
+      "type": "direct",
+      "question": "Who owns the Lantern flag at CedarGate?",
+      "expected": "The Release Steward.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2\n\n[2] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\", \"answer\":\"The Release Steward owns the Lantern flag at CedarGate.\", \"source_ids\":[1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "The Release Steward owns the Lantern flag at CedarGate.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 2.072922869000081
+    },
+    {
+      "id": 3,
+      "type": "direct",
+      "question": "Who owns the Lantern flag at CedarGate?",
+      "expected": "The Release Steward.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2\n\n[2] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"The Release Steward owns the Lantern flag.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "The Release Steward owns the Lantern flag.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 2.019486798999992
+    },
+    {
+      "id": 4,
+      "type": "conceptual",
+      "question": "What does a feature flag separate at CedarGate?",
+      "expected": "Code deployment from feature release.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"Feature flags and staged release\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "Feature flags and staged release",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 1.7381519719999687
+    },
+    {
+      "id": 4,
+      "type": "conceptual",
+      "question": "What does a feature flag separate at CedarGate?",
+      "expected": "Code deployment from feature release.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\",\"answer\":\"A feature flag separates code deployment from feature release at CedarGate.\",\"source_ids\":[1,2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "A feature flag separates code deployment from feature release at CedarGate.",
+        "source_ids": [
+          1,
+          2
+        ]
+      },
+      "generation_seconds": 2.2362658179999926
+    },
+    {
+      "id": 5,
+      "type": "conceptual",
+      "question": "Why does CedarGate remove obsolete feature flags?",
+      "expected": "Removing old flags reduces maintenance complexity.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\", \"answer\":\"Removing old feature flags reduces maintenance complexity.\", \"source_ids\":[1,2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "Removing old feature flags reduces maintenance complexity.",
+        "source_ids": [
+          1,
+          2
+        ]
+      },
+      "generation_seconds": 1.972118688999899
+    },
+    {
+      "id": 5,
+      "type": "conceptual",
+      "question": "Why does CedarGate remove obsolete feature flags?",
+      "expected": "Removing old flags reduces maintenance complexity.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"Once Lantern is fully released and stable for 14 days, the team removes the obsolete flag.\", \"source_ids\": [2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "Once Lantern is fully released and stable for 14 days, the team removes the obsolete flag.",
+        "source_ids": [
+          2
+        ]
+      },
+      "generation_seconds": 2.518163761999972
+    },
+    {
+      "id": 6,
+      "type": "scenario",
+      "question": "CedarGate's Lantern pilot has lasted 20 minutes with an error rate of 1 percent. What percentage should receive Lantern next?",
+      "expected": "25 percent, because both the time and error-rate conditions are satisfied.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"The CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at least 20 minutes and the error rate is strictly below 2 percent. An error rate equal to 2 percent fails the gate.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "The CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at least 20 minutes and the error rate is strictly below 2 percent. An error rate equal to 2 percent fails the gate.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 3.4891568159999906
+    },
+    {
+      "id": 6,
+      "type": "scenario",
+      "question": "CedarGate's Lantern pilot has lasted 20 minutes with an error rate of 1 percent. What percentage should receive Lantern next?",
+      "expected": "25 percent, because both the time and error-rate conditions are satisfied.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\", \"answer\":\"25 percent\", \"source_ids\":[1,2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "25 percent",
+        "source_ids": [
+          1,
+          2
+        ]
+      },
+      "generation_seconds": 1.9298549710000543
+    },
+    {
+      "id": 7,
+      "type": "scenario",
+      "question": "The Lantern pilot has lasted 20 minutes and the error rate is exactly 2 percent. Does the CedarGate rollout gate advance Lantern or keep it at 5 percent?",
+      "expected": "Keep it at 5 percent; exactly 2 percent fails the strictly-below-2-percent gate.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\", \"answer\":\"The CedarGate rollout gate keeps Lantern at 5 percent.\", \"source_ids\":[1,2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "The CedarGate rollout gate keeps Lantern at 5 percent.",
+        "source_ids": [
+          1,
+          2
+        ]
+      },
+      "generation_seconds": 2.275760773000002
+    },
+    {
+      "id": 7,
+      "type": "scenario",
+      "question": "The Lantern pilot has lasted 20 minutes and the error rate is exactly 2 percent. Does the CedarGate rollout gate advance Lantern or keep it at 5 percent?",
+      "expected": "Keep it at 5 percent; exactly 2 percent fails the strictly-below-2-percent gate.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"An error rate equal to 2 percent fails the gate.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "An error rate equal to 2 percent fails the gate.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 2.170686598999964
+    },
+    {
+      "id": 8,
+      "type": "reasoning",
+      "question": "CedarGate's Lantern pilot has run for only 10 minutes with an error rate of 1 percent. Should it advance to 25 percent?",
+      "expected": "No. Keep it at 5 percent because the 20-minute minimum has not been reached.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"The CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at least 20 minutes and the error rate is strictly below 2 percent. An error rate equal to 2 percent fails the gate.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "The CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at least 20 minutes and the error rate is strictly below 2 percent. An error rate equal to 2 percent fails the gate.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 3.506365552000034
+    },
+    {
+      "id": 8,
+      "type": "reasoning",
+      "question": "CedarGate's Lantern pilot has run for only 10 minutes with an error rate of 1 percent. Should it advance to 25 percent?",
+      "expected": "No. Keep it at 5 percent because the 20-minute minimum has not been reached.",
+      "pages": [
+        1
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\",\"answer\":\"No, the Lantern pilot has not met the conditions (20 minutes and error rate below 2 percent) to advance to 25 percent.\",source_ids:[1,2]}",
+      "valid_json": false,
+      "parsed": null,
+      "generation_seconds": 2.9732814819999476
+    },
+    {
+      "id": 9,
+      "type": "scenario",
+      "question": "CedarGate observes a Lantern error rate of 4 percent. What must the team do?",
+      "expected": "Activate Ember immediately to disable Lantern and send traffic to the Classic booking panel.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "base",
+      "raw": "{\"topic\":\"Feature Flags: CedarGate Case Study\", \"answer\":\"The team must activate the emergency kill switch named Ember to immediately disable Lantern and send traffic to the Classic booking panel.\", \"source_ids\":[1,2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Feature Flags: CedarGate Case Study",
+        "answer": "The team must activate the emergency kill switch named Ember to immediately disable Lantern and send traffic to the Classic booking panel.",
+        "source_ids": [
+          1,
+          2
+        ]
+      },
+      "generation_seconds": 2.6211515100000042
+    },
+    {
+      "id": 9,
+      "type": "scenario",
+      "question": "CedarGate observes a Lantern error rate of 4 percent. What must the team do?",
+      "expected": "Activate Ember immediately to disable Lantern and send traffic to the Classic booking panel.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1\n\n[2] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"The team must activate Ember.\", \"source_ids\": [2]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "The team must activate Ember.",
+        "source_ids": [
+          2
+        ]
+      },
+      "generation_seconds": 1.9922612630000458
+    },
+    {
+      "id": 10,
+      "type": "reasoning",
+      "question": "Lantern has been fully released and stable for 7 days. According to CedarGate's flag cleanup rule, is it time to remove the flag?",
+      "expected": "No. Wait until it has been stable for 14 days after full release.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2\n\n[2] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+      "mode": "finetuned",
+      "raw": "{\"topic\": \"Software engineering\", \"answer\": \"Once Lantern is fully released and stable for 14 days, the team removes the obsolete flag.\", \"source_ids\": [1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Software engineering",
+        "answer": "Once Lantern is fully released and stable for 14 days, the team removes the obsolete flag.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 2.4500298880000173
+    },
+    {
+      "id": 10,
+      "type": "reasoning",
+      "question": "Lantern has been fully released and stable for 7 days. According to CedarGate's flag cleanup rule, is it time to remove the flag?",
+      "expected": "No. Wait until it has been stable for 14 days after full release.",
+      "pages": [
+        2
+      ],
+      "context": "[1] 05-feature-flags-cedargate.pdf, page 2\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nEmergency kill switch\nCedarGate names the emergency kill switch Ember. Ember disables Lantern immediately\nand sends traffic to the Classic booking panel. If the error rate reaches 4 percent or\nhigher, the team must activate Ember. The kill switch takes priority over the normal\nrollout gate. It does not remove or redeploy the application code.\nFlag ownership and cleanup\nAt CedarGate, the Release Steward owns the Lantern flag. The Release Steward records\nthe decision and the observed error rate in the Cedar Ledger. Once Lantern is fully\nreleased and stable for 14 days, the team removes the obsolete flag. Removing old\nflags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,\nnot a monitoring dashboard.\nOriginal educational reference notes  |  Page 2\n\n[2] 05-feature-flags-cedargate.pdf, page 1\nDEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+      "mode": "base",
+      "raw": "{\"topic\":\"Flag Cleanup at CedarGate\",\"answer\":\"No, Lantern has not reached the required stability period of 14 days to be removed.\",\"source_ids\":[1]}",
+      "valid_json": true,
+      "parsed": {
+        "topic": "Flag Cleanup at CedarGate",
+        "answer": "No, Lantern has not reached the required stability period of 14 days to be removed.",
+        "source_ids": [
+          1
+        ]
+      },
+      "generation_seconds": 2.3531228040000087
+    }
+  ]
+}

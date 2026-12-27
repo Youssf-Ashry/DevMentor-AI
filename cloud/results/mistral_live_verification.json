@@ -1,0 +1,72 @@
+{
+  "verified_at_utc": "2026-12-27T08:19:21.034469+00:00",
+  "health": {
+    "status": "ok",
+    "index_ready": true,
+    "model_mode": "finetuned",
+    "adapter_available": true
+  },
+  "runs": [
+    {
+      "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+      "requested_mode": "base",
+      "elapsed_seconds": 2.101,
+      "response": {
+        "answer": "5 percent [1]",
+        "sources": [
+          {
+            "id": 1,
+            "text": "DEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+            "source": "05-feature-flags-cedargate.pdf",
+            "page": 1,
+            "score": 0.6668
+          }
+        ],
+        "has_citations": true,
+        "topic": "Feature Flags: CedarGate Case Study",
+        "model_mode": "base"
+      }
+    },
+    {
+      "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+      "requested_mode": "finetuned",
+      "elapsed_seconds": 2.524,
+      "response": {
+        "answer": "The Lantern feature flag starts with 5 percent of eligible users. [1]",
+        "sources": [
+          {
+            "id": 1,
+            "text": "DEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+            "source": "05-feature-flags-cedargate.pdf",
+            "page": 1,
+            "score": 0.6668
+          }
+        ],
+        "has_citations": true,
+        "topic": "Software engineering",
+        "model_mode": "finetuned"
+      }
+    },
+    {
+      "question": "What percentage of eligible users initially receive CedarGate's Lantern feature flag?",
+      "requested_mode": "base",
+      "elapsed_seconds": 2.257,
+      "response": {
+        "answer": "5 percent [1]",
+        "sources": [
+          {
+            "id": 1,
+            "text": "DEVMENTOR AI / SOFTWARE ENGINEERING NOTES\nFeature Flags: CedarGate Case Study\nFeature flags and staged release\nA feature flag is a runtime switch that separates code deployment from feature\nrelease. CedarGate is a fictional campus booking service. Its new booking panel is\nnamed Lantern. The Lantern feature flag starts with 5 percent of eligible users. The\nteam observes the pilot for 20 minutes. The pilot limits exposure while gathering\nevidence. A feature flag can disable Lantern without redeploying code.\nCedarGate rollout gate\nThe CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at\nleast 20 minutes and the error rate is strictly below 2 percent. An error rate equal\nto 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.\nOriginal educational reference notes  |  Page 1",
+            "source": "05-feature-flags-cedargate.pdf",
+            "page": 1,
+            "score": 0.6668
+          }
+        ],
+        "has_citations": true,
+        "topic": "Feature Flags: CedarGate Case Study",
+        "model_mode": "base"
+      }
+    }
+  ],
+  "note": "Live Windows proxy to Kaggle GPU via HTTPS; elapsed time includes retrieval, networking, generation and parsing."
+}

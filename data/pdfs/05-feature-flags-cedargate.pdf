@@ -1,0 +1,78 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1411 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Feature Flags: CedarGate Case Study) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Feature flags and staged release) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (A feature flag is a runtime switch that separates code deployment from feature) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (release. CedarGate is a fictional campus booking service. Its new booking panel is) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (named Lantern. The Lantern feature flag starts with 5 percent of eligible users. The) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (team observes the pilot for 20 minutes. The pilot limits exposure while gathering) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 586 Tm (evidence. A feature flag can disable Lantern without redeploying code.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 546 Tm (CedarGate rollout gate) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 523 Tm (The CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 507 Tm (least 20 minutes and the error rate is strictly below 2 percent. An error rate equal) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 491 Tm (to 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1475 >>
+stream
+0.15 0.25 0.40 rg
+48 745 516 3 re f
+BT /F2 9 Tf 1 0 0 1 48 762 Tm (DEVMENTOR AI / SOFTWARE ENGINEERING NOTES) Tj ET
+BT /F2 24 Tf 1 0 0 1 48 712 Tm (Feature Flags: CedarGate Case Study) Tj ET
+0.12 0.14 0.17 rg
+BT /F2 13 Tf 1 0 0 1 48 673 Tm (Emergency kill switch) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 650 Tm (CedarGate names the emergency kill switch Ember. Ember disables Lantern immediately) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 634 Tm (and sends traffic to the Classic booking panel. If the error rate reaches 4 percent or) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 618 Tm (higher, the team must activate Ember. The kill switch takes priority over the normal) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 602 Tm (rollout gate. It does not remove or redeploy the application code.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 562 Tm (Flag ownership and cleanup) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 539 Tm (At CedarGate, the Release Steward owns the Lantern flag. The Release Steward records) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 523 Tm (the decision and the observed error rate in the Cedar Ledger. Once Lantern is fully) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 507 Tm (released and stable for 14 days, the team removes the obsolete flag. Removing old) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 491 Tm (flags reduces maintenance complexity. The Cedar Ledger is a fictional audit record,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 475 Tm (not a monitoring dashboard.) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 42 Tm (Original educational reference notes  |  Page 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000001865 00000 n 
+0000002001 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+3528
+%%EOF

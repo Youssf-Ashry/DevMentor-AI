@@ -6,7 +6,7 @@ def normalize_base(name):
     return name.lower().replace('unsloth/', 'qwen/').removesuffix('-unsloth-bnb-4bit').removesuffix('-bnb-4bit')
 
 
-def merge_lora(model, directory, base_name):
+def load_lora_pairs(model, directory, base_name):
     import torch
     from safetensors.torch import load_file
     directory = Path(directory)
@@ -37,7 +37,31 @@ def merge_lora(model, directory, base_name):
         if a.shape != (r, layer.in_features) or b.shape != (layer.out_features, r) or not torch.isfinite(a).all() or not torch.isfinite(b).all():
             raise ValueError(f'Invalid LoRA matrices for {name}')
         pairs.append((layer, a, b))
+    return pairs, scale
+
+
+def merge_lora(model, directory, base_name):
+    import torch
+    pairs, scale = load_lora_pairs(model, directory, base_name)
     with torch.no_grad():
         for layer, a, b in pairs:
             layer.weight.add_((b.float() @ a.float()).to(layer.weight.dtype), alpha=scale)
     return model.eval()
+
+
+class SwitchableLoRA:
+    def __init__(self, model, directory, base_name):
+        import torch
+        pairs, scale = load_lora_pairs(model, directory, base_name)
+        self.enabled = False
+        self.handles = []
+        for layer, a, b in pairs:
+            a = a.to(dtype=layer.weight.dtype, device=layer.weight.device)
+            b = b.to(dtype=layer.weight.dtype, device=layer.weight.device)
+
+            def apply_adapter(module, inputs, output, a=a, b=b):
+                if not self.enabled:
+                    return output
+                return output + torch.nn.functional.linear(torch.nn.functional.linear(inputs[0], a), b) * scale
+
+            self.handles.append(layer.register_forward_hook(apply_adapter))

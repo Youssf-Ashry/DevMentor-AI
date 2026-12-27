@@ -1,0 +1,32 @@
+{
+  "base": {
+    "n": 10,
+    "full": 7,
+    "partial": 3,
+    "incorrect": 0,
+    "displayed_full": 7,
+    "valid_json": 8,
+    "parsed": 9,
+    "expected_page_retrieved": 10,
+    "expected_page_cited": 9,
+    "only_expected_pages_cited": 4,
+    "context_supported": 10,
+    "unsupported_claim": 0,
+    "mean_gpu_generation_seconds": 2.182
+  },
+  "finetuned": {
+    "n": 10,
+    "full": 4,
+    "partial": 4,
+    "incorrect": 2,
+    "displayed_full": 4,
+    "valid_json": 10,
+    "parsed": 10,
+    "expected_page_retrieved": 10,
+    "expected_page_cited": 10,
+    "only_expected_pages_cited": 10,
+    "context_supported": 10,
+    "unsupported_claim": 0,
+    "mean_gpu_generation_seconds": 2.377
+  }
+}

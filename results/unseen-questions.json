@@ -1,0 +1,12 @@
+[
+  {"id":1,"type":"direct","question":"What percentage of eligible users initially receive CedarGate's Lantern feature flag?","expected":"5 percent of eligible users.","pages":[1]},
+  {"id":2,"type":"direct","question":"What is the name of CedarGate's emergency kill switch, and where does it send traffic?","expected":"Ember; it sends traffic to the Classic booking panel.","pages":[2]},
+  {"id":3,"type":"direct","question":"Who owns the Lantern flag at CedarGate?","expected":"The Release Steward.","pages":[2]},
+  {"id":4,"type":"conceptual","question":"What does a feature flag separate at CedarGate?","expected":"Code deployment from feature release.","pages":[1]},
+  {"id":5,"type":"conceptual","question":"Why does CedarGate remove obsolete feature flags?","expected":"Removing old flags reduces maintenance complexity.","pages":[2]},
+  {"id":6,"type":"scenario","question":"CedarGate's Lantern pilot has lasted 20 minutes with an error rate of 1 percent. What percentage should receive Lantern next?","expected":"25 percent, because both the time and error-rate conditions are satisfied.","pages":[1]},
+  {"id":7,"type":"scenario","question":"The Lantern pilot has lasted 20 minutes and the error rate is exactly 2 percent. Does the CedarGate rollout gate advance Lantern or keep it at 5 percent?","expected":"Keep it at 5 percent; exactly 2 percent fails the strictly-below-2-percent gate.","pages":[1]},
+  {"id":8,"type":"reasoning","question":"CedarGate's Lantern pilot has run for only 10 minutes with an error rate of 1 percent. Should it advance to 25 percent?","expected":"No. Keep it at 5 percent because the 20-minute minimum has not been reached.","pages":[1]},
+  {"id":9,"type":"scenario","question":"CedarGate observes a Lantern error rate of 4 percent. What must the team do?","expected":"Activate Ember immediately to disable Lantern and send traffic to the Classic booking panel.","pages":[2]},
+  {"id":10,"type":"reasoning","question":"Lantern has been fully released and stable for 7 days. According to CedarGate's flag cleanup rule, is it time to remove the flag?","expected":"No. Wait until it has been stable for 14 days after full release.","pages":[2]}
+]

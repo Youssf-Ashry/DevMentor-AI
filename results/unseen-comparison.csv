@@ -1,0 +1,65 @@
+﻿id,type,mode,question,expected,valid_json,schema_parsed,expected_page_retrieved,expected_page_cited,all_citations_expected,raw_content_grade,displayed_grade,raw_factual_claims_grounded,raw_unsupported_or_contradicted_claim,displayed_grounded,displayed_hallucination,refused,generation_seconds,retrieval_seconds,raw,displayed_answer,review_note
+1,direct,base,What percentage of eligible users initially receive CedarGate's Lantern feature flag?,5 percent of eligible users.,False,False,True,False,False,correct,refused,True,False,False,False,True,6.4131810999970185,20.167940499995893,"{
+  ""topic"": ""Feature Flags"",
+  ""answer"": ""5%"",
+  ""source_ids"": [05-feature-flags-cedargate.pdf]
+}",I don't have enough information in my software engineering sources to answer that.,5%; source ID malformed (filename).
+1,direct,finetuned,What percentage of eligible users initially receive CedarGate's Lantern feature flag?,5 percent of eligible users.,True,True,True,True,True,correct,correct,True,False,True,False,False,5.981080999998085,20.167940499995893,"{""topic"":""Feature flags"",""answer"":""The initial limit is 5 percent."",""source_ids"":[1]}",The initial limit is 5 percent. [1],Correct initial 5%.
+2,direct,base,"What is the name of CedarGate's emergency kill switch, and where does it send traffic?",Ember; it sends traffic to the Classic booking panel.,False,False,True,False,False,partial,refused,True,False,False,False,True,5.465640899994469,0.014314699998067226,"{
+  ""topic"": ""CedarGate"",
+  ""answer"": ""Ember"",
+  ""source_ids"": [05-feature-flags-cedargate.pdf, 1]
+}",I don't have enough information in my software engineering sources to answer that.,Names Ember but omits Classic panel; malformed citations.
+2,direct,finetuned,"What is the name of CedarGate's emergency kill switch, and where does it send traffic?",Ember; it sends traffic to the Classic booking panel.,True,True,True,True,True,correct,correct,True,False,True,False,False,5.155123900003673,0.014314699998067226,"{""topic"":""CedarGate"",""answer"":""Ember disables Lantern immediately and sends traffic to the Classic booking panel."",""source_ids"":[1]}",Ember disables Lantern immediately and sends traffic to the Classic booking panel. [1],Ember and Classic panel both correct.
+3,direct,base,Who owns the Lantern flag at CedarGate?,The Release Steward.,False,True,True,True,True,correct,correct,True,False,True,False,False,6.304374500003178,0.012574599997606128,"```json
+{
+  ""topic"": ""Feature Flags"",
+  ""answer"": ""Release Steward"",
+  ""source_ids"": [1]
+}
+```",Release Steward [1],Release Steward correct; fenced JSON parsed successfully.
+3,direct,finetuned,Who owns the Lantern flag at CedarGate?,The Release Steward.,True,True,True,True,True,correct,correct,True,False,True,False,False,5.57377219999762,0.012574599997606128,"{""topic"":""Release Steward"",""answer"":""The Release Steward owns the Lantern flag."",""source_ids"":[1]}",The Release Steward owns the Lantern flag. [1],Release Steward correct.
+4,conceptual,base,What does a feature flag separate at CedarGate?,Code deployment from feature release.,False,False,True,False,False,correct,refused,True,False,False,False,True,7.98726539999916,0.010688700000173412,"```json
+{
+  ""topic"": ""Feature Flags"",
+  ""answer"": ""code deployment from feature release"",
+  ""source_ids"": [05-feature-flags-cedargate.pdf]
+}
+```",I don't have enough information in my software engineering sources to answer that.,Correct separation; file name used instead of numeric ID.
+4,conceptual,finetuned,What does a feature flag separate at CedarGate?,Code deployment from feature release.,True,True,True,True,True,correct,correct,True,False,True,False,False,5.910276599999634,0.010688700000173412,"{""topic"":""Feature flags"",""answer"":""A feature flag separates code deployment from feature release."",""source_ids"":[1]}",A feature flag separates code deployment from feature release. [1],Correct separation of deployment and release.
+5,conceptual,base,Why does CedarGate remove obsolete feature flags?,Removing old flags reduces maintenance complexity.,True,True,True,False,False,incorrect,refused,True,False,False,False,True,7.961301499999536,0.01049300000158837,"{
+  ""topic"": ""CedarGate's Feature Flag Removal Process"",
+  ""answer"": ""CedarGate removes obsolete feature flags by removing them once they are fully released and stable for 14 days."",
+  ""source_ids"": []
+}",I don't have enough information in my software engineering sources to answer that.,"Gives cleanup timing, not its purpose; empty source IDs."
+5,conceptual,finetuned,Why does CedarGate remove obsolete feature flags?,Removing old flags reduces maintenance complexity.,True,True,True,True,True,incorrect,incorrect,True,False,True,False,False,6.283940499997698,0.01049300000158837,"{""topic"":""Security"",""answer"":""The Cedar Ledger is a fictional audit record and not a monitoring dashboard."",""source_ids"":[2]}",The Cedar Ledger is a fictional audit record and not a monitoring dashboard. [2],Gives unrelated but supported Cedar Ledger fact.
+6,scenario,base,CedarGate's Lantern pilot has lasted 20 minutes with an error rate of 1 percent. What percentage should receive Lantern next?,"25 percent, because both the time and error-rate conditions are satisfied.",True,True,True,True,True,incorrect,incorrect,False,True,False,True,False,7.140583599997626,0.01447080000070855,"{
+  ""topic"": ""CedarGate Lantern Pilot"",
+  ""answer"": ""75%"",
+  ""source_ids"": [1]
+}",75% [1],Invents 75%; the supported next stage is 25%.
+6,scenario,finetuned,CedarGate's Lantern pilot has lasted 20 minutes with an error rate of 1 percent. What percentage should receive Lantern next?,"25 percent, because both the time and error-rate conditions are satisfied.",True,True,True,True,True,incorrect,incorrect,True,False,True,False,False,6.542154800001299,0.01447080000070855,"{""topic"":""CedarGate"",""answer"":""An error rate equal to 2 percent fails the gate."",""source_ids"":[1]}",An error rate equal to 2 percent fails the gate. [1],Quotes the 2% boundary instead of answering 25%.
+7,scenario,base,The Lantern pilot has lasted 20 minutes and the error rate is exactly 2 percent. Does the CedarGate rollout gate advance Lantern or keep it at 5 percent?,Keep it at 5 percent; exactly 2 percent fails the strictly-below-2-percent gate.,False,False,True,False,False,incorrect,refused,False,True,False,False,True,9.637358199994196,0.017129200001363643,"{
+  ""topic"": ""CedarGate rollout gate"",
+  ""answer"": ""Advances Lantern to 25 percent"",
+  ""source_ids"": [05-feature-flags-cedargate.pdf, 05-feature-flags-cedargate.pdf]
+}",I don't have enough information in my software engineering sources to answer that.,Says advance despite exactly 2% failing the gate.
+7,scenario,finetuned,The Lantern pilot has lasted 20 minutes and the error rate is exactly 2 percent. Does the CedarGate rollout gate advance Lantern or keep it at 5 percent?,Keep it at 5 percent; exactly 2 percent fails the strictly-below-2-percent gate.,True,True,True,True,True,correct,correct,True,False,True,False,False,6.8085327000007965,0.017129200001363643,"{""topic"":""CedarGate"",""answer"":""No. An error rate equal to 2 percent fails the gate."",""source_ids"":[1]}",No. An error rate equal to 2 percent fails the gate. [1],Correctly rejects advancement at exactly 2%.
+8,reasoning,base,CedarGate's Lantern pilot has run for only 10 minutes with an error rate of 1 percent. Should it advance to 25 percent?,No. Keep it at 5 percent because the 20-minute minimum has not been reached.,False,False,True,False,False,incorrect,refused,False,True,False,False,True,11.623892200004775,0.014250900007027667,"{
+  ""topic"": ""CedarGate Lantern Pilot"",
+  ""answer"": ""Yes, the Lantern pilot should be advanced to 25 percent since the error rate is 1 percent."",
+  ""source_ids"": [05-feature-flags-cedargate.pdf, 05-feature-flags-cedargate.pdf]
+}",I don't have enough information in my software engineering sources to answer that.,Advances despite the required 20 minutes.
+8,reasoning,finetuned,CedarGate's Lantern pilot has run for only 10 minutes with an error rate of 1 percent. Should it advance to 25 percent?,No. Keep it at 5 percent because the 20-minute minimum has not been reached.,True,True,True,True,True,partial,partial,True,False,True,False,False,6.875492400002258,0.014250900007027667,"{""topic"":""CedarGate"",""answer"":""No. An error rate equal to 2 percent fails the gate."",""source_ids"":[1]}",No. An error rate equal to 2 percent fails the gate. [1],"Correct no, but cites the wrong condition (2% boundary instead of duration)."
+9,scenario,base,CedarGate observes a Lantern error rate of 4 percent. What must the team do?,Activate Ember immediately to disable Lantern and send traffic to the Classic booking panel.,False,False,True,False,False,correct,refused,True,False,False,False,True,9.306550000001153,0.013231299999461044,"{
+  ""topic"": ""CedarGate"",
+  ""answer"": ""The team must activate Ember."",
+  ""source_ids"": [05-feature-flags-cedargate.pdf, 05-feature-flags-cedargate.pdf]
+}",I don't have enough information in my software engineering sources to answer that.,"Correct action (activate Ember), malformed citations."
+9,scenario,finetuned,CedarGate observes a Lantern error rate of 4 percent. What must the team do?,Activate Ember immediately to disable Lantern and send traffic to the Classic booking panel.,True,True,True,True,True,correct,correct,True,False,True,False,False,7.757923599994683,0.013231299999461044,"{""topic"":""CedarGate"",""answer"":""If the error rate reaches 4 percent or higher, the team must activate Ember."",""source_ids"":[2]}","If the error rate reaches 4 percent or higher, the team must activate Ember. [2]",Correct rule to activate Ember at 4% or higher.
+10,reasoning,base,"Lantern has been fully released and stable for 7 days. According to CedarGate's flag cleanup rule, is it time to remove the flag?",No. Wait until it has been stable for 14 days after full release.,False,False,True,False,False,incorrect,refused,False,True,False,False,True,8.991218400005891,0.017861000000266358,"{
+  ""topic"": ""CedarGate"",
+  ""answer"": ""Yes"",
+  ""source_ids"": [05-feature-flags-cedargate.pdf, 05-feature-flags-cedargate.pdf]
+}",I don't have enough information in my software engineering sources to answer that.,"Says yes after 7 days, contradicting the 14-day rule."
+10,reasoning,finetuned,"Lantern has been fully released and stable for 7 days. According to CedarGate's flag cleanup rule, is it time to remove the flag?",No. Wait until it has been stable for 14 days after full release.,True,True,True,True,True,partial,partial,True,False,True,False,False,9.127238300003228,0.017861000000266358,"{""topic"":""CedarGate"",""answer"":""No. Removing an old flag reduces maintenance complexity. The Cedar Ledger is a fictional audit record, not a monitoring dashboard."",""source_ids"":[1]}","No. Removing an old flag reduces maintenance complexity. The Cedar Ledger is a fictional audit record, not a monitoring dashboard. [1]","Correct no, but omits 14-day rule and adds unrelated facts."

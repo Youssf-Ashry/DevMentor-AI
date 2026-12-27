@@ -8,7 +8,7 @@
 | --- | --- |
 | Full Name | Youssef Ashry |
 | Project Name | DevMentor AI |
-| GitHub Username | Youssf-Ashry (confirm before submission) |
+| GitHub Username | Youssf-Ashry |
 | Challenge Batch | June–July 2026 |
 | Training Program | Large Language Models (LLMs) Program |
 | Organization | [Edrak for Ai](https://edrak4ai.com/en) |
@@ -19,7 +19,7 @@ DevMentor AI is a local software engineering personal tutor combining Retrieval-
 
 ## ✨ Features
 
-- Question answering over four fixed PDF learning documents.
+- Question answering over five PDF learning documents, including a new fictional unseen case study.
 - Semantic retrieval using normalized sentence embeddings and FAISS cosine similarity.
 - Local instruction-tuned Hugging Face LLM; no paid API or API key needed.
 - LangChain prompt chaining and structured Pydantic output parsing in fine-tuned mode.
@@ -39,7 +39,7 @@ DevMentor AI is a local software engineering personal tutor combining Retrieval-
 | Vector index | FAISS IndexFlatIP, normalized vectors |
 | LLM | Qwen/Qwen2.5-0.5B-Instruct, Transformers, CPU PyTorch |
 | Fine-tuning | Unsloth FastLanguageModel, 4-bit QLoRA, PEFT, TRL SFTTrainer (Colab T4) |
-| Generation | LangChain PromptTemplate, RunnableLambda, StrOutputParser, PydanticOutputParser |
+| Generation | LangChain PromptTemplate, RunnableLambda, PydanticOutputParser |
 | Backend | Python 3.11, FastAPI, Pydantic, Uvicorn |
 | Frontend | Streamlit |
 | Evaluation | unittest, pytest, FastAPI TestClient |
@@ -47,13 +47,13 @@ DevMentor AI is a local software engineering personal tutor combining Retrieval-
 
 ### Relationship to Edrak training
 
-The approach follows `Lecture_3_RAG.ipynb` (PDF extraction, chunking, SentenceTransformer embeddings and raw FAISS retrieval), `update-rag.ipynb` (LangChain-based PDF RAG), `Update_Chaining.ipynb` (composing steps), `Update_OutputParser (1).ipynb` (parsing model outputs), and `FineTuning_NewKnowledge.ipynb` (Unsloth, 4-bit loading, LoRA, supervised fine-tuning, response-only training and adapter saving). `Quantization.ipynb` also motivated reduced-memory training. The pipeline is newly implemented for this project. Ngrok is intentionally omitted because the final app runs locally.
+The approach follows `Lecture_3_RAG.ipynb` (PDF extraction, chunking, SentenceTransformer embeddings and raw FAISS retrieval), `update-rag.ipynb` (LangChain-based PDF RAG), `Update_Chaining.ipynb` (composing steps), `Update_OutputParser (1).ipynb` (parsing model outputs), and `FineTuning_NewKnowledge.ipynb` (Unsloth, 4-bit loading, LoRA, supervised fine-tuning, response-only training and adapter saving). `Quantization.ipynb` also motivated reduced-memory training. The pipeline is newly implemented for this project. This document describes the original offline Qwen version, which intentionally omits ngrok. The current main Mistral version uses an authenticated ngrok tunnel; see [cloud guide](../cloud/README.md).
 
 ### Architecture
 
 ```mermaid
 flowchart TD
-    A[Four PDF learning notes] --> B[Extract and split text]
+    A[Five PDF learning notes] --> B[Extract and split text]
     B --> C[SentenceTransformer embeddings]
     C --> D[(FAISS index + JSON metadata)]
     U[Streamlit chat] --> API[FastAPI POST /query]
@@ -71,7 +71,7 @@ flowchart TD
 
 ### Knowledge base
 
-The four PDFs in `data/pdfs/` are original learning notes, not copied textbooks or official standards. The editable text lives in `data/notes/`. Topics: development lifecycle, requirements and architecture, testing and quality, and version control and delivery. Run `python scripts/make_knowledge_pdfs.py` to regenerate them if needed, then rebuild the index. English questions are the supported scope of this initial model and corpus.
+The original four PDFs in `data/pdfs/` are original learning notes, not copied textbooks or official standards. The editable text lives in `data/notes/`. Topics: development lifecycle, requirements and architecture, testing and quality, and version control and delivery. The fifth PDF, Feature Flags: CedarGate Case Study, was authored after training and is only in the RAG corpus. Run `python scripts/make_knowledge_pdfs.py` to regenerate them if needed, then rebuild the index. English questions are the supported scope of this initial model and corpus.
 
 ## ⚙️ Installation
 
@@ -91,14 +91,14 @@ The setup scripts redirect Python installations, virtual environment, package ca
 
 1. Open [Google Colab](https://colab.research.google.com/) and upload `notebooks/FineTuning_Unsloth.ipynb` from this project. The dataset is bundled inside the notebook. Select **Runtime > Change runtime type > T4 GPU**, subject to availability, then **Runtime > Run all**. If Colab requests a runtime restart after package installation, restart and run the remaining cells.
 2. The notebook trains LoRA rank 16 on the same Qwen2.5-0.5B-Instruct model using 4-bit loading and response-only SFT. It validates the held-out JSON format/source IDs before and after training and exports the actual results and adapter as `devmentor_lora.zip`.
-3. Download the ZIP into `E:\tips hindawi` (choose this destination when the browser prompts). Run `Install-Adapter.bat`. It checks adapter compatibility, extracts the weights under `models/devmentor_lora` and runs local tests and an inference smoke test. The standard linear LoRA matrices are merged into the cached full-precision base model in memory using existing PyTorch and safetensors (no extra PEFT dependency or changes to cached model files).
-4. Run `Start-DevMentor.bat`; the sidebar shows `finetuned` if the adapter was installed. To deliberately compare with the unchanged base model, set `$env:DEVMENTOR_MODEL_MODE='base'` before startup/evaluation. The default is `auto`; `finetuned` requires the adapter.
+3. Download the ZIP into `E:\tips hindawi` (choose this destination when the browser prompts). Run `Install-Adapter.bat`. It checks adapter compatibility, extracts the weights under `models/devmentor_lora` and runs local tests and an inference smoke test. The standard linear LoRA matrices are attached to the full-precision base model via switchable forward hooks using PyTorch and safetensors (no extra PEFT dependency or mutation of the cached base weights).
+4. Run `Start-DevMentor.bat`; the sidebar shows `finetuned` if the adapter was installed. Use the two sidebar model choices to compare the unchanged base and existing fine-tuned adapter on the same prompt, retrieval and generation settings. The environment variable remains useful for the legacy CLI default.
 
 The local Quadro M2000M has CUDA compute capability 5.0 and is below Unsloth's published minimum 7.0 for GPU training. Cloud training is therefore separated from local CPU inference. See [Unsloth requirements](https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements). The Colab T4 training run completed successfully on 26 December 2026. Its actual validation report is in `results/unsloth-training-report.json`; the executed notebook with original cell outputs (code formatting and comments cleaned after execution) is in `notebooks/FineTuning_Unsloth_Executed.ipynb`. The full-precision local base differs from the 4-bit training base, so local inference is evaluated separately.
 
 ### Fine-tuning dataset
 
-`training/train.jsonl` contains 96 examples and `training/validation.jsonl` contains 20. Each example has system/user/assistant messages with real PDF chunks, randomized source IDs, distractor passages, and the target `{topic, answer, source_ids}` JSON. In-domain source mappings were curated from the original 16 chunks. Two paraphrases of a concept stay within the same split; unrelated refusal examples are separate. Validation holds out concept groups, not the entire shared underlying corpus, and the original 12-question RAG benchmark is not used as exact training questions. Rebuild both datasets and the standalone notebook with `python training/make_notebook.py` after activating the project environment; review source mappings if changing the PDFs.
+`training/train.jsonl` contains 96 examples and `training/validation.jsonl` contains 20. Each example has system/user/assistant messages with real PDF chunks, randomized source IDs, distractor passages, and the target `{topic, answer, source_ids}` JSON. In-domain source mappings were curated from the original 16 chunks. Two paraphrases of a concept stay within the same split; unrelated refusal examples are separate. Validation holds out concept groups, not the entire shared underlying corpus, and the original 12-question RAG benchmark is not used as exact training questions. The original datasets and standalone notebooks are frozen for the unseen-knowledge experiment. Do not regenerate them from the expanded knowledge base; doing so would contaminate that experiment.
 
 ### Useful commands after installation (PowerShell)
 
@@ -124,7 +124,7 @@ Expand the cited source to see the exact retrieved passage. Each question is pro
 
 ### API
 
-- `GET /health` reports service liveness, index status and configured model mode.
+- `GET /health` reports service liveness, index status, configured default mode, and adapter availability. `POST /query` accepts `model_mode` (`base` or `finetuned`) per request.
 - `POST /query` accepts `{"question":"What is regression testing?"}` and returns `topic`, `answer`, `sources` and `has_citations`. Each cited source includes its ID, filename, page, text and retrieval score. Fine-tuned mode parses the `topic`, `answer` and `source_ids` model JSON before resolving citations.
 
 ## 📸 Demo
@@ -133,7 +133,7 @@ The app and API are prepared; live demonstration screenshots should be captured 
 
 ## 📈 Results
 
-The initial real base-model evaluation (`results/evaluation-20261226-004924.csv`) retrieved the expected source for 10/10 in-domain questions, produced valid citations to the expected source for 2/10, and refused both off-topic questions (2/2). Several otherwise relevant generated answers omitted required citations. All 17 tests passed, including the standard LoRA merge test. This motivates fine-tuning specifically for structured, cited answers. The actual Colab held-out results on 20 examples: valid JSON improved from 4/20 to 20/20 and exact source IDs from 0/20 to 17/20. Training took 48.45 seconds for 3 epochs (72 steps) with mean training loss 0.2831. The actual local fine-tuned end-to-end evaluation (`results/evaluation-20261226-011458.csv`) retrieved the expected source for 10/10, cited the expected file for 10/10, and refused 2/2 off-topic questions. Run `Run-Evaluation.bat` to repeat the benchmark. Manual review found five incomplete comparison answers and one incorrect Scrum answer, so source match is not factual accuracy. See `results/README.md` for the review and limitations.
+The initial real base-model evaluation (`results/evaluation-20261226-004924.csv`) retrieved the expected source for 10/10 in-domain questions, produced valid citations to the expected source for 2/10, and refused both off-topic questions (2/2). Several otherwise relevant generated answers omitted required citations. All 17 tests passed, including the standard LoRA merge test. This motivates fine-tuning specifically for structured, cited answers. The actual Colab held-out results on 20 examples: valid JSON improved from 4/20 to 20/20 and exact source IDs from 0/20 to 17/20. Training took 48.45 seconds for 3 epochs (72 steps) with mean training loss 0.2831. The actual local fine-tuned end-to-end evaluation (`results/evaluation-20261226-011458.csv`) retrieved the expected source for 10/10, cited the expected file for 10/10, and refused 2/2 off-topic questions. The original benchmark is historical; newer runs use the common structured prompt and expanded index, so they are not exact replications. Manual review found five incomplete comparison answers and one incorrect Scrum answer, so source match is not factual accuracy. See `results/README.md` for the review and limitations.
 
 ## 🔮 Future Improvements
 

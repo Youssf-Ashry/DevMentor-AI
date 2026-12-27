@@ -11,10 +11,14 @@ EMBEDDING_MODEL = os.getenv("DEVMENTOR_EMBEDDINGS", "sentence-transformers/all-M
 TOP_K = max(1, min(8, int(os.getenv("DEVMENTOR_TOP_K", "4"))))
 MIN_SCORE = float(os.getenv("DEVMENTOR_MIN_SCORE", "0.30"))
 
+def adapter_available():
+    return (ADAPTER_DIR / "adapter_config.json").is_file() and (ADAPTER_DIR / "adapter_model.safetensors").is_file()
+
+
 def configured_model_mode():
     if MODEL_MODE not in {"auto", "base", "finetuned"}:
         raise ValueError("DEVMENTOR_MODEL_MODE must be auto, base, or finetuned.")
-    ready = (ADAPTER_DIR / "adapter_config.json").is_file() and (ADAPTER_DIR / "adapter_model.safetensors").is_file()
+    ready = adapter_available()
     if MODEL_MODE == "finetuned" and not ready:
         raise RuntimeError("Fine-tuned adapter is not installed. Run Install-Adapter.bat after training.")
     return "finetuned" if ready and MODEL_MODE != "base" else "base"

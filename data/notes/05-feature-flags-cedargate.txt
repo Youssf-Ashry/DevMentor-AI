@@ -1,0 +1,13 @@
+Feature Flags: CedarGate Case Study
+
+Feature flags and staged release
+A feature flag is a runtime switch that separates code deployment from feature release. CedarGate is a fictional campus booking service. Its new booking panel is named Lantern. The Lantern feature flag starts with 5 percent of eligible users. The team observes the pilot for 20 minutes. The pilot limits exposure while gathering evidence. A feature flag can disable Lantern without redeploying code.
+
+CedarGate rollout gate
+The CedarGate rollout gate advances Lantern to 25 percent only if the pilot lasts at least 20 minutes and the error rate is strictly below 2 percent. An error rate equal to 2 percent fails the gate. If either condition fails, Lantern remains at 5 percent.
+
+Emergency kill switch
+CedarGate names the emergency kill switch Ember. Ember disables Lantern immediately and sends traffic to the Classic booking panel. If the error rate reaches 4 percent or higher, the team must activate Ember. The kill switch takes priority over the normal rollout gate. It does not remove or redeploy the application code.
+
+Flag ownership and cleanup
+At CedarGate, the Release Steward owns the Lantern flag. The Release Steward records the decision and the observed error rate in the Cedar Ledger. Once Lantern is fully released and stable for 14 days, the team removes the obsolete flag. Removing old flags reduces maintenance complexity. The Cedar Ledger is a fictional audit record, not a monitoring dashboard.
